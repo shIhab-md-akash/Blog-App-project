@@ -1,0 +1,22 @@
+{% extends 'blog/base.html' %}
+{% block content %}
+
+<h2 class="mb-4">All Blog Posts</h2>
+
+{% for post in posts %}
+<div class="card mb-3">
+  <div class="card-body">
+    <h4 class="card-title">{{ post.title }}</h4>
+    <p class="card-text">{{ post.content|truncatewords:25 }}</p>
+    <small class="text-muted">
+      By {{ post.author }} | {{ post.created_date }}
+    </small>
+    <br><br>
+    <a href="{% url 'post_detail' post.id %}" class="btn btn-primary btn-sm">Read More</a>
+  </div>
+</div>
+{% empty %}
+<p>No posts available.</p>
+{% endfor %}
+
+{% endblock %}
